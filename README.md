@@ -11,5 +11,5 @@ Eserciziario per il corso di Sistemi Operativi Modulo 2 alla Sapienza. Sono trat
 - Regexp
 - Programmazione di sistema in C
 
-Homework di fine corso: ![ppage](https://github.com/sdcirri/ppage)
+Homework di fine corso: [ppage](https://github.com/sdcirri/ppage)
 
