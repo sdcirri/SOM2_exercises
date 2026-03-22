@@ -1,0 +1,49 @@
+Grep
+ 1) grep -v [13579] < /etc/passwd
+ 2) grep -E "c{1,2}" < /etc/passwd
+ 3) grep shutdown < /etc/crontab
+ 4) grep -E "11[0-9]" < /etc/passwd
+ 5) grep -E " [0-9]{4} " < /proc/meminfo
+ 6) grep -E "[^0-9]$" < /etc/hosts
+ 7) grep -vE "(nologin|false)" < /etc/passwd
+ 8) grep -E "[a-z]d:" < /etc/passwd
+ 9) grep -vE "^#" < /etc/fstab | head -n4
+10) grep -B2 -A1 -E "[0-9]:[a-z]" < /etc/passwd
+
+Find
+ 1) find ~ -name solu*
+ 2) find . -perm /222
+ 3) find directory -perm g+r
+ 4) find /tmp -type s
+ 5) find ~/script -name *.sh -exec chmod +x '{}' \;
+
+Regexp
+ 1) [A-Z][A-Za-z]{4}
+ 2) [0-9]+[[:alnum:]]*th
+ 3) [01]{2,}
+ 4) ^[0-9]+\)
+ 5) \.$
+ 6) (([1]?[0-9]{1,2}|2[0-4][0-9]|25[0-5])\.){3}([1]?[0-9]{1,2}|2[0-4][0-9]|25[0-5])
+ 7) ([0-9a-f]{4}\:){7}[0-9a-f]{4}
+ 8) ^[^0-9A-Z].*[A-Z]$
+ 9) err[^0-9][0-9]+
+10) 01(11)*0
+
+Gawk
+ 1) gawk -F ',' '{print $3":"$1":"$4"}' input.csv
+ 2) gawk 'BEGIN {n=0} \
+		/[Ss][Uu][Cc][Cc][Ee][Ss][Ss]/ {print $0; n++;} \
+		END {print "Occorrenze totali: "n}' out.txt
+ 3) gawk 'tolower($0) ~ /check/ {print FILENAME":"NR":"$0}' *.c
+ 4) gawk -F':' -f gawk_es4.gawk in.txt > out.txt
+ 5) gawk -F':' -f gawk_es5.gawk in.txt > out.txt
+ 6) bash gawk_es6.sh > out.txt
+
+Sed
+ 1) sed "9,10 d" < ~/documento.txt oppure sed "9 d; 10 d" < ~/documento.txt
+ 2) sed "$ a Turing, A.M. (1950). Computing machinery and intelligence. Mind, 59, 433-460" < ~/documento.txt
+ 3) sed "s/machine/horse/g; s/think/fly/g" < ~/documento.txt
+
+Bash
+12) gawk -F':' '! /^\/\/\// { if(multe[$1]) multe[$1]++; else multe[$1]=1; } END { for(k in multe) print k"___"multe[k]; }' < lista_multe.txt
+14) gawk -F':' '! /^\/\/\// { if(multe[$1]) multe[$1]++; else multe[$1]=1; if(!minmulteV[$1] || $5 < minmulteV[$1]) { minmulteV[$1]=$5; minmulte[$1]=$0; } if(!maxmulteV[$1] || $5 > maxmulteV[$1]) { maxmulteV[$1]=$5; maxmulte[$1]=$0; } } END { for(k in multe) print k"___"multe[k]"\n\tMulta con importo minimo: "minmulte[k]"\n\tMulta con importo massimo: "maxmulte[k]; }' < lista_multe.txt

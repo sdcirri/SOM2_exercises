@@ -1,0 +1,88 @@
+*Ridirezione output*
+
+ls > filelist
+cat filelist
+touch fn
+ls prova fn  > filelist
+cat filelist
+#vediamo che lo standard error viene visualizzato a schermo
+ls prova fn > filelist 2>&1
+cat filelist
+ls prova fn 2>&1 > filelist
+cat filelist
+
+
+*Esercizio 2*
+
+copiare /bin/sleep nella directory corrente
+cambiare proprietario e group in root  e  mettere setuid
+lanciarlo in background e farsi stampare  utente reale e quello effettivo
+
+ps -p <il PID del processo di sleep> -o user,euser,ruser
+
+ps -p <il PID del processo di sleep> -o user=USER,euser=Ueffettivo
+
+
+*Esercizio 3*
+
+fare in modo che ps abbia lo stesso output di top -b -n1      
+PID USER  PR  NI VIRT RES SHR S %CPU %MEM  TIME+
+
+ps -e -o pid,user,pri,ni,vsz,rssize,size,s,%cpu,%mem,time
+
+non tutti i campi sono disponibili. Il TIME+ di top e' piu' preciso del time  di ps
+
+top: SHR shared  memory  size non presente in ps
+
+
+
+*Esercizio 4*
+
+Lanciare un processo in foreground in shell1
+aprire shell2 e simulare: CTRL+Z; CTRL+C; bg
+
+CTRL+Z = SIGSTOP 
+CTRL+C = SIGINT  
+bg = SIGCONT
+
+shell1: xterm
+shell2: ps -C xterm
+#restituisce xtermPID
+shell2: kill -s SIGSTOP xtermPID
+shell1: jobs -l #mostra che xterm e' fermato
+shell2: kill -s SIGCONT xtermPID
+shell1: jobs -l #mostra xterm  e' in esecuzione
+shell2:  kill -s  SIGINT xtermPID
+
+
+*Esercizio 5*
+
+In una shell
+dd if=/dev/zero of=killfile bs=100MB count=100
+nell'altra shell 
+ps -C dd
+kill -s SIGUSR1 ddPID
+
+
+*Esempio Nice*
+
+xterm&
+ps -C xterm -fl
+%Osservare i valori di PRI e NI
+
+nice -n 3 xterm &
+ps -C xterm -l
+%Osservare i nuovi valori di PRI e NI
+
+
+
+*Esempio strace*
+
+strace xterm
+
+strace -o output xterm
+less output
+
+
+
+
